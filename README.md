@@ -1,4 +1,4 @@
-# Before Arriving at the Terminal 비공식 한국어 패치 v1.0.0
+# Before Arriving at the Terminal 비공식 한국어 패치 v1.0.1
 
 개인이 만든 무료·비영리 팬 한국어 패치입니다.
 원작자 人工くらげ와 공식 배포처가 제작하거나 승인한 공식 제품이 아닙니다.
@@ -31,13 +31,15 @@
 
 ## 설치
 
-1. [Releases](https://github.com/mobicsoka4902/before-arriving-at-the-terminal-ko/releases/latest)에서 `BAATT_ko_v1.0.0.zip`을 받습니다. (저장소의 [`release/BAATT_한글패치_v1.0.0.zip`](release/BAATT_한글패치_v1.0.0.zip)과 같은 파일)
+1. [Releases](https://github.com/mobicsoka4902/before-arriving-at-the-terminal-ko/releases/latest)에서 `BAATT_ko_v1.0.1.zip`을 받습니다. (저장소의 [`release/BAATT_한글패치_v1.0.1.zip`](release/BAATT_한글패치_v1.0.1.zip)과 같은 파일)
 2. 압축을 게임 폴더(`baatt`)에 풉니다.
    - 게임 폴더: Steam 라이브러리에서 게임 우클릭 → 관리 → 로컬 파일 보기
    - 보통 `C:\Program Files (x86)\Steam\steamapps\common\baatt`
 3. 게임 폴더에 생긴 `한글패치_적용.bat`을 실행합니다.
    - 본편과 사이드 스토리 파일 4개에 차례로 적용하고, 결과가 맞는지 확인합니다.
 4. 게임을 켜면 바로 한국어로 나옵니다. 세이브 데이터는 그대로 쓸 수 있습니다.
+
+v1.0.0을 이미 적용했다면 먼저 Steam에서 "게임 파일 무결성 확인"으로 원래대로 돌린 뒤 적용해 주세요.
 
 "원본 파일과 다릅니다"라고 나오면 Steam에서 게임 우클릭 → 속성 → 설치된 파일 → "게임 파일 무결성 확인"을 한 뒤 다시 실행해 주세요.
 
@@ -77,4 +79,5 @@ Steam에서 "게임 파일 무결성 확인"을 하면 원래대로 돌아갑니
 
 ## 변경 기록
 
+- v1.0.1 — 번역 검수 반영 (5줄 수정)
 - v1.0.0 — 첫 공개판
