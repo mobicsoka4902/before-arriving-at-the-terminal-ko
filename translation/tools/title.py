@@ -2,8 +2,10 @@
 # 사용: python3 tools/title.py  → img_ko/<이름>.png 생성 (build.py 가 이걸 텍스처에 넣음)
 import cv2, numpy as np, os, sys
 from PIL import Image, ImageDraw, ImageFont
-W='/home/claude/baatt_ko'
-SRC=f'{W}/img'; OUT=f'{W}/img_ko'; os.makedirs(OUT,exist_ok=True)
+from config import W
+import imgsrc
+OUT=f'{W}/img_ko'; os.makedirs(OUT,exist_ok=True)
+def src(name): return imgsrc.tex('main',imgsrc.by_name('main',name)[0]).convert('RGB')
 FONT=f'{W}/fonts/GowunBatang-Regular.ttf'
 NAMES=['titlemenu_tiral_01hiru','titlemenu_tiral_02yoru','titlemenu_tiral_03yugata','titlemenu_tiral_04allclear']
 L1,L2='비포 어라이빙 앳','더 터미널'
@@ -52,7 +54,7 @@ _REF={}
 def ref():
     # 낮 버전: 하늘이 매끈해서 inpaint 로 배경을 얻고, 거기서 로고의 불투명도(alpha)를 역산
     if not _REF:
-        I=np.asarray(Image.open(f'{SRC}/{NAMES[0]}.png').convert('RGB')).astype(np.float32)
+        I=np.asarray(src(NAMES[0])).astype(np.float32)
         m=jp_mask(I.astype(np.uint8))
         B=cv2.inpaint(I.astype(np.uint8),m,5,cv2.INPAINT_TELEA).astype(np.float32)
         a=((I-B)/np.maximum(255-B,8)).max(2).clip(0,1)
@@ -60,7 +62,7 @@ def ref():
         _REF.update(m=m,B=B,a=a)
     return _REF
 def make(name):
-    rgb=np.asarray(Image.open(f'{SRC}/{name}.png').convert('RGB')).copy()
+    rgb=np.asarray(src(name)).copy()
     r=ref()
     if name==NAMES[0]:
         clean=r['B'].astype(np.uint8); m=r['m']
@@ -82,7 +84,6 @@ def make(name):
     a=logo_layer()[...,None]
     out=(clean*(1-a)+255*a).clip(0,255).astype(np.uint8)
     Image.fromarray(out).save(f'{OUT}/{name}.png')
-    Image.fromarray(clean).save(f'/tmp/clean_{name}.png')
     return m.sum()//255
 
 if __name__=='__main__':

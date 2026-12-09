@@ -11,7 +11,8 @@
 - 본편과 사이드 스토리가 **실행 파일·데이터가 따로** 있음 (`side_story\` 폴더).
 - 번역 진행: 2026-11-28 기준 본편·사이드 스토리 전체 8502줄 1차 번역 완료(check bad 0), 본편·사이드 모두 게임 폴더에 반영됨.
 - 그림 글자: 2026-11-29 본편 타이틀 로고 4장·장 제목 그림 4장·메뉴/설정/도움말 아틀라스 4장 한글화 완료, 게임 폴더에 반영됨.
-- 남은 일: 사이드 스토리 쪽 그림, 엔딩 크레딧 그림.
+- 2026-12-10 v1.1.0: 사이드 스토리 그림 글자 8장, 엔딩 크레딧(본편 13장, 사이드 4장), 본편 호버 카드 얼룩 정리. 작업은 Windows PC로 옮김 → **5. Windows 작업 환경** 참고.
+- 남은 일: 유니티 설정 창 배너(ScreenSelector) 그림 정도.
 - 2026-12-09 검수: 용어·말투·따옴표·맞춤법 자동 점검(검수 보고서 `REVIEW_2026-12-09.md`), 번역문 5줄 수정. **v1.0.1에 반영됨.**
 - 사이드 스토리 원문은 CRLF 줄바꿈 → common.load_ko 가 side/ 키의 ⏎ 를 \r\n 으로 바꿈.
 - 기술 문제는 모두 해결됨: 한글 표시(글꼴 교체), 단어 단위 줄바꿈(메타데이터 수정). 남은 건 번역과 그림 글자.
@@ -31,15 +32,14 @@
 
 줄 수에는 화자 이름칸(name)과 장 제목(title)도 들어 있음. 전체 8,502줄.
 
-### 그림 글자 (본편 완료)
+### 그림 글자 (본편)
 - `tools/title.py` → `img_ko/titlemenu_tiral_0*.png` (타이틀 로고 4장, 고운바탕). 빌드 때 이름으로 바꿔 넣고 DXT1로 저장.
 - `tools/ui.py` → `img_ko/final_subtitle_0*.png` (장 제목 4장, Noto Serif KR) + `img_ko/atlas/<assets파일>_<path_id>.png` (아틀라스 4장).
   - `python3 tools/ui.py` = 장 선택 카드·버튼 아틀라스(resources.assets_4)만, `python3 tools/ui.py all` = 전부.
   - 아틀라스 원본 PNG·스프라이트 좌표: `img/atlas/` (rects.json). 이름이 같은 아틀라스가 둘이라 assets 파일+path_id로 구분.
   - 빌드는 형식 유지: fmt12 → DXT5(알파 유지), fmt10 → DXT1.
 - 바꾼 것: 장 선택 카드(제1~4화·최종화, 보통/호버/완료), 타이틀로·창 숨기기·돌아가기·저장 후 돌아가기·닫기·나중에·공식 사이트로·기본값 버튼, 초기화 확인창, 두 손가락 탭 안내창, 키 조작 목록, 설정창 항목.
-- 남은 흠: 거친 질감(호버) 카드 글자 주변에 약간의 얼룩. `config_trial` 은 일본어 없음, 엔딩 크레딧 `endcredit_*` 은 그대로.
-- 사이드 스토리 쪽 그림은 아직 확인 안 함
+- 호버 카드 얼룩은 v1.1.0에서 `fill.py`(질감 이어 붙이기)로 정리함. `config_trial` 은 일본어 없음.
 
 ---
 
@@ -94,3 +94,28 @@
 - 大学循環バス → 대학 순환버스, 右回り/左回り → 오른쪽 순환/왼쪽 순환, 公務員宿舎 → 공무원 숙소, 神隠し → 가미카쿠시, 心霊スポット → 심령 스폿, ペデストリアンデッキ → 보행자 데크, 合宿所 → 합숙소, 大学会館 → 대학회관.
 - 장 제목: 第一話 → 제1화 (第一話ｂ → 제1화 b).
 - 무대는 이바라키현 쓰쿠바시(つくば). 지명은 일본어 읽기대로(春日 가스가, 並木 나미키, 天久保 아마쿠보, 土浦 쓰치우라 …).
+
+---
+
+## 5. Windows 작업 환경 (v1.1.0부터)
+
+- 폴더: `C:\baatt_build\repo`(저장소), `C:\baatt_build\orig`(원본 4개, MD5는 `한글패치_적용.bat` 세 번째 칸), `C:\baatt_build\cache`(원본 그림 캐시, 저장소 밖), `C:\baatt_build\xd`(xdelta 작업), `C:\baatt_build\verify`(적용 시험).
+- `tools/config.py` 의 `W`, `ORIG`, `CACHE` 가 위 경로를 가리킴. 실행은 `PYTHONUTF8=1 PYTHONIOENCODING=utf-8` 을 켜고.
+- 필요한 것: Python 3.11, `UnityPy 1.25.4`, `fonttools`, `opencv-contrib-python-headless`, `numpy`, `Pillow`. 그림 글꼴은 Windows에 든 `NotoSansKR-VF.ttf`, `NotoSerifKR-VF.ttf`(가변 글꼴, 굵기 지정)와 고운바탕.
+
+### 그림 도구
+- `imgsrc.py`: 원본 번들에서 텍스처·스프라이트 좌표를 뽑아 `CACHE/img/<main|side>/` 에 저장. `tex`, `sprite`, `find_sprite`, `by_name`.
+- `fill.py`: `patch_fill` — 글자 지운 자리를 주변 질감 조각으로 채움(거친 질감 카드, 사진 위 글자).
+- `ui.py`: 본편 아틀라스·장 제목. 호버 카드는 `Canvas.erase_tex`.
+- `side_ui.py`: 사이드 스토리 타이틀(로고 다시 합성), SS1/SS2 카드, 버튼, 설정창, 키 목록, 안내창 → `img_ko/side/atlas/<assets>_<id>.png`.
+- `credits.py`: 엔딩 크레딧. 게임이 실제로 쓰는 것은 본편 `endcredit_v09_01~13`(14tobecontinued, trial_* 은 안 씀), 사이드 `endcredit_ss_01~04`(배경 아틀라스 resources.assets 25·3·19 안). 역할 이름·문장만 한국어, 이름·곡명·참고문헌은 원문. 흰 바탕(W), 검은 바탕 빛 번짐(B), 사진 위(P) 세 방식.
+- `build.py`: `img_ko/atlas/`(본편), `img_ko/side/atlas/`(사이드)에 `<assets>_<path_id>.png` 가 있으면 그 텍스처를 바꿈. 본편은 `img_ko/<텍스처 이름>.png` 도 봄. 형식 유지(fmt10→DXT1, fmt12→DXT5, fmt4→RGBA32).
+
+### 릴리스
+1. `python tools/check.py`, `python tools/review.py`, `cd tools && python build.py side main`
+2. `python -I tools/release.py`: xdelta 4개 만들고 왕복 확인 → bat 네 번째 칸(새 MD5) 교체 → 검증 폴더 준비 → zip. bat 다섯 번째 칸은 바로 앞 판의 MD5("이전 버전 한글패치" 안내용).
+3. 검증 폴더 적용 시험도 release.py가 함 (한글 이름 bat는 cmd에 바로 안 넘어가서 `apply.bat` 으로 복사해 돌림).
+
+### 게임 실행
+- exe를 바로 켜면 Steam 재실행(Curl error 42) 뒤 꺼짐 → Steam 라이브러리 "플레이"에서 "Before Arriving at the Terminal 플레이" 또는 "SideStory 플레이"를 고름. 처음에 유니티 설정 창이 뜸.
+- 게임 안 클릭은 한 번으로 잘 안 먹어서 더블클릭. M 키 = 메뉴.
