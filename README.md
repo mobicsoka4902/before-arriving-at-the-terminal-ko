@@ -31,7 +31,7 @@
 
 ## 설치
 
-1. [`release/BAATT_한글패치_v1.0.0.zip`](release/BAATT_한글패치_v1.0.0.zip)을 받습니다.
+1. [Releases](https://github.com/mobicsoka4902/before-arriving-at-the-terminal-ko/releases/latest)에서 `BAATT_ko_v1.0.0.zip`을 받습니다. (저장소의 [`release/BAATT_한글패치_v1.0.0.zip`](release/BAATT_한글패치_v1.0.0.zip)과 같은 파일)
 2. 압축을 게임 폴더(`baatt`)에 풉니다.
    - 게임 폴더: Steam 라이브러리에서 게임 우클릭 → 관리 → 로컬 파일 보기
    - 보통 `C:\Program Files (x86)\Steam\steamapps\common\baatt`
@@ -73,7 +73,7 @@ Steam에서 "게임 파일 무결성 확인"을 하면 원래대로 돌아갑니
 |---|---|
 | `release/` | 설치용 압축 (적용 bat + korean_patch) |
 | `korean_patch/`, `한글패치_적용.bat` | 압축과 같은 내용 |
-| `translation/` | 번역문(`batch/`), 원문 목록(`src/`), 한글 그림(`img_ko/`), 글꼴, 빌드 도구, 작업 메모(`BUILD_NOTES.md`) |
+| `translation/` | 번역문(`batch/`), 원문 목록(`src/`), 한글 그림(`img_ko/`), 글꼴, 빌드·검수 도구, 작업 메모(`BUILD_NOTES.md`), 검수 보고(`REVIEW_*.md`) |
 
 ## 변경 기록
 
