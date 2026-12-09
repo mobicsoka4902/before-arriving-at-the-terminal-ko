@@ -1,12 +1,12 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title Before Arriving at the Terminal 한글패치 v1.1.0
+title Before Arriving at the Terminal 한글패치 v1.1.1
 cd /d "%~dp0"
 set "XD=%~dp0korean_patch\xdelta3.exe"
 set "ERR=0"
 echo ================================================
-echo  Before Arriving at the Terminal 비공식 한국어 패치 v1.1.0
+echo  Before Arriving at the Terminal 비공식 한국어 패치 v1.1.1
 echo ================================================
 echo.
 if not exist "%XD%" (
@@ -25,7 +25,7 @@ if not defined MAIN (
   goto :end
 )
 echo [본편]
-call :apply "%MAIN%\data.unity3d" main_data 14e346e882b97a865a1eade61f2f459b 57b6196ae92e6945ce6648ad904fa33e 5c6a8b70c8cb83e469522bb9dd34e11e
+call :apply "%MAIN%\data.unity3d" main_data 14e346e882b97a865a1eade61f2f459b 2a8ae3da1ac7b0851dcdb004828b9c01 57b6196ae92e6945ce6648ad904fa33e
 call :apply "%MAIN%\il2cpp_data\Metadata\global-metadata.dat" main_meta 3d26fcf44019d8b557c0ba5b809813d5 9fbcfe11906a10f3a8656bf1acdd7315 9fbcfe11906a10f3a8656bf1acdd7315
 echo.
 echo [사이드 스토리]
@@ -33,7 +33,7 @@ if not defined SIDE (
   echo [오류] side_story 폴더를 찾을 수 없습니다.
   set "ERR=1"
 ) else (
-  call :apply "%SIDE%\data.unity3d" side_data f8071cdcd43918e3a65fed3f88a8350b 06c823bb1f9c6028344e4b05501fc52e b6356f0eb027df7ca52df0cc34bcab67
+  call :apply "%SIDE%\data.unity3d" side_data f8071cdcd43918e3a65fed3f88a8350b 06c823bb1f9c6028344e4b05501fc52e 06c823bb1f9c6028344e4b05501fc52e
   call :apply "%SIDE%\il2cpp_data\Metadata\global-metadata.dat" side_meta d9c929a59e902cd6b2d611367a7ec868 d5cb4462abd442e5e5ae3579846d715f d5cb4462abd442e5e5ae3579846d715f
 )
 echo.

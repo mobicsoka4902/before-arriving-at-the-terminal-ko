@@ -1,4 +1,4 @@
-# Before Arriving at the Terminal 비공식 한국어 패치 v1.1.0
+# Before Arriving at the Terminal 비공식 한국어 패치 v1.1.1
 
 개인이 만든 무료·비영리 팬 한국어 패치입니다.
 원작자 人工くらげ와 공식 배포처가 제작하거나 승인한 공식 제품이 아닙니다.
@@ -32,7 +32,7 @@
 
 ## 설치
 
-1. [Releases](https://github.com/mobicsoka4902/before-arriving-at-the-terminal-ko/releases/latest)에서 `BAATT_ko_v1.1.0.zip`을 받습니다. (저장소의 [`release/BAATT_한글패치_v1.1.0.zip`](release/BAATT_한글패치_v1.1.0.zip)과 같은 파일)
+1. [Releases](https://github.com/mobicsoka4902/before-arriving-at-the-terminal-ko/releases/latest)에서 `BAATT_ko_v1.1.1.zip`을 받습니다. (저장소의 [`release/BAATT_한글패치_v1.1.1.zip`](release/BAATT_한글패치_v1.1.1.zip)과 같은 파일)
 2. 압축을 게임 폴더(`baatt`)에 풉니다.
    - 게임 폴더: Steam 라이브러리에서 게임 우클릭 → 관리 → 로컬 파일 보기
    - 보통 `C:\Program Files (x86)\Steam\steamapps\common\baatt`
@@ -80,6 +80,7 @@ Steam에서 "게임 파일 무결성 확인"을 하면 원래대로 돌아갑니
 
 ## 변경 기록
 
+- v1.1.1 — 오역 수정(전체 정독 결과 반영, 본편 10줄)
 - v1.1.0 — 사이드 스토리 그림 글자 한글화, 엔딩 크레딧 한글화, 본편 장 선택 카드(마우스 올림) 글자 주변 얼룩 정리
 - v1.0.1 — 번역 검수 반영 (5줄 수정)
 - v1.0.0 — 첫 공개판

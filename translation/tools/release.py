@@ -15,7 +15,7 @@ FILES = {  # key: (rel path, original md5, out path)
     'side_meta': (f'{SIDE}/il2cpp_data/Metadata/global-metadata.dat', 'd9c929a59e902cd6b2d611367a7ec868', T/'out/side/global-metadata.dat'),
 }
 XD = REPO / 'korean_patch/xdelta3.exe'
-VERSION = '1.1.0'
+VERSION = '1.1.1'
 
 def md5(p):
     h = hashlib.md5()
